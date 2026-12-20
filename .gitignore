@@ -51,3 +51,7 @@ Makefile
 .Rhistory
 .qmake.stash
 boost_graph_cookbook_1_v3_3.pdf
+
+# Created by scripts/convert_tex_to_markdown.py
+docs/book/
+site/

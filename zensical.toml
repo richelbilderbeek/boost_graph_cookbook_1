@@ -7,6 +7,9 @@ edit_uri = "blob/main/docs/"
 # Count visitors per page with GoatCounter, see docs/javascripts/goatcounter.js
 extra_javascript = [
   "javascripts/goatcounter.js",
+  # Render mathematics, see https://zensical.org/docs/authoring/math/
+  "javascripts/mathjax.js",
+  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
 ]
 
 # Mathematics / graph theory theme, see docs/stylesheets/graph_theme.css
@@ -16,6 +19,136 @@ extra_css = [
 
 nav = [
   { "Start" = "README.md" },
+  # Start of book navigation, created by scripts/convert_tex_to_markdown.py
+  { "Introduction" = [
+    "book/01_introduction/index.md",
+    { "Why this tutorial" = "book/01_introduction/01_why_this_tutorial.md" },
+    { "Tutorial style" = "book/01_introduction/02_tutorial_style.md" },
+    { "Coding style" = "book/01_introduction/03_coding_style.md" },
+    { "License" = "book/01_introduction/04_license.md" },
+    { "Feedback" = "book/01_introduction/05_feedback.md" },
+    { "Acknowledgements" = "book/01_introduction/06_acknowledgements.md" },
+    { "Outline" = "book/01_introduction/07_outline.md" },
+  ] },
+  { "Building graphs without properties" = [
+    "book/02_building_graphs_without_properties/index.md",
+    { "Creating an empty (directed) graph" = "book/02_building_graphs_without_properties/01_creating_an_empty_directed_graph.md" },
+    { "Creating an empty undirected graph" = "book/02_building_graphs_without_properties/02_creating_an_empty_undirected_graph.md" },
+    { "Counting the number of vertices" = "book/02_building_graphs_without_properties/03_counting_the_number_of_vertices.md" },
+    { "Counting the number of edges" = "book/02_building_graphs_without_properties/04_counting_the_number_of_edges.md" },
+    { "Adding a vertex" = "book/02_building_graphs_without_properties/05_adding_a_vertex.md" },
+    { "Vertex descriptors" = "book/02_building_graphs_without_properties/06_vertex_descriptors.md" },
+    { "Get the vertex iterators" = "book/02_building_graphs_without_properties/07_get_the_vertex_iterators.md" },
+    { "Get all vertex descriptors" = "book/02_building_graphs_without_properties/08_get_all_vertex_descriptors.md" },
+    { "Add an edge" = "book/02_building_graphs_without_properties/09_add_an_edge.md" },
+    { "boost::add_edge result" = "book/02_building_graphs_without_properties/10_boost_add_edge_result.md" },
+    { "Getting the edge iterators" = "book/02_building_graphs_without_properties/11_getting_the_edge_iterators.md" },
+    { "Edge descriptors" = "book/02_building_graphs_without_properties/12_edge_descriptors.md" },
+    { "Get all edge descriptors" = "book/02_building_graphs_without_properties/13_get_all_edge_descriptors.md" },
+    { "Creating a directed graph" = "book/02_building_graphs_without_properties/14_creating_a_directed_graph.md" },
+    { "Creating K_2, a fully connected undirected graph with two vertices" = "book/02_building_graphs_without_properties/15_creating_k_2_a_fully_connected_undirected_graph_with_two_ver.md" },
+    { "△ Creating K_3, a fully connected undirected graph with three vertices" = "book/02_building_graphs_without_properties/16_creating_k_3_a_fully_connected_undirected_graph_with_three_v.md" },
+    { "△ Creating a path graph" = "book/02_building_graphs_without_properties/17_creating_a_path_graph.md" },
+    { "△ Creating a Peterson graph" = "book/02_building_graphs_without_properties/18_creating_a_peterson_graph.md" },
+  ] },
+  { "Working on graphs without properties" = [
+    "book/03_working_on_graphs_without_properties/index.md",
+    { "Getting the vertices' out degree" = "book/03_working_on_graphs_without_properties/01_getting_the_vertices_out_degree.md" },
+    { "△ Is there an edge between two vertices?" = "book/03_working_on_graphs_without_properties/02_is_there_an_edge_between_two_vertices.md" },
+    { "△ Get the edge between two vertices" = "book/03_working_on_graphs_without_properties/03_get_the_edge_between_two_vertices.md" },
+    { "△△ Create a direct-neighbour subgraph from a vertex descriptor" = "book/03_working_on_graphs_without_properties/04_create_a_direct_neighbour_subgraph_from_a_vertex_descriptor.md" },
+    { "△△ Create a direct-neighbour subgraph from a vertex descriptor including inward edges" = "book/03_working_on_graphs_without_properties/05_create_a_direct_neighbour_subgraph_from_a_vertex_descriptor.md" },
+    { "△△ Creating all direct-neighbour subgraphs from a graph without properties" = "book/03_working_on_graphs_without_properties/06_creating_all_direct_neighbour_subgraphs_from_a_graph_without.md" },
+    { "△△ Count the number of connected components in an directed graph" = "book/03_working_on_graphs_without_properties/07_count_the_number_of_connected_components_in_an_directed_grap.md" },
+    { "△△ Count the number of connected components in an undirected graph" = "book/03_working_on_graphs_without_properties/08_count_the_number_of_connected_components_in_an_undirected_gr.md" },
+    { "△△ Count the number of levels in an undirected graph" = "book/03_working_on_graphs_without_properties/09_count_the_number_of_levels_in_an_undirected_graph.md" },
+    { "Saving a graph to a .dot file" = "book/03_working_on_graphs_without_properties/10_saving_a_graph_to_a_dot_file.md" },
+    { "Loading a directed graph from a .dot" = "book/03_working_on_graphs_without_properties/11_loading_a_directed_graph_from_a_dot.md" },
+    { "Loading an undirected graph from a .dot file" = "book/03_working_on_graphs_without_properties/12_loading_an_undirected_graph_from_a_dot_file.md" },
+  ] },
+  { "Building graphs with bundled vertices" = [
+    "book/04_building_graphs_with_bundled_vertices/index.md",
+    { "Creating the bundled vertex class" = "book/04_building_graphs_with_bundled_vertices/01_creating_the_bundled_vertex_class.md" },
+    { "Create the empty directed graph with bundled vertices" = "book/04_building_graphs_with_bundled_vertices/02_create_the_empty_directed_graph_with_bundled_vertices.md" },
+    { "Create the empty undirected graph with bundled vertices" = "book/04_building_graphs_with_bundled_vertices/03_create_the_empty_undirected_graph_with_bundled_vertices.md" },
+    { "Add a bundled vertex" = "book/04_building_graphs_with_bundled_vertices/04_add_a_bundled_vertex.md" },
+    { "Getting the bundled vertices' my_vertexes" = "book/04_building_graphs_with_bundled_vertices/05_getting_the_bundled_vertices_my_vertexes.md" },
+    { "Creating a two-state Markov chain with bundled vertices" = "book/04_building_graphs_with_bundled_vertices/06_creating_a_two_state_markov_chain_with_bundled_vertices.md" },
+    { "Creating K_2 with bundled vertices" = "book/04_building_graphs_with_bundled_vertices/07_creating_k_2_with_bundled_vertices.md" },
+  ] },
+  { "Working on graphs with bundled vertices" = [
+    "book/05_working_on_graphs_with_bundled_vertices/index.md",
+    { "Has a bundled vertex with a my_bundled_vertex" = "book/05_working_on_graphs_with_bundled_vertices/01_has_a_bundled_vertex_with_a_my_bundled_vertex.md" },
+    { "Find a bundled vertex with a certain my_bundled_vertex" = "book/05_working_on_graphs_with_bundled_vertices/02_find_a_bundled_vertex_with_a_certain_my_bundled_vertex.md" },
+    { "Get a bundled vertex its my_bundled_vertex" = "book/05_working_on_graphs_with_bundled_vertices/03_get_a_bundled_vertex_its_my_bundled_vertex.md" },
+    { "Set a bundled vertex its my_vertex" = "book/05_working_on_graphs_with_bundled_vertices/04_set_a_bundled_vertex_its_my_vertex.md" },
+    { "Setting all bundled vertices' my_vertex objects" = "book/05_working_on_graphs_with_bundled_vertices/05_setting_all_bundled_vertices_my_vertex_objects.md" },
+    { "Storing a graph with bundled vertices as a .dot" = "book/05_working_on_graphs_with_bundled_vertices/06_storing_a_graph_with_bundled_vertices_as_a_dot.md" },
+    { "Loading a directed graph with bundled vertices from a .dot" = "book/05_working_on_graphs_with_bundled_vertices/07_loading_a_directed_graph_with_bundled_vertices_from_a_dot.md" },
+    { "Loading an undirected graph with bundled vertices from a .dot" = "book/05_working_on_graphs_with_bundled_vertices/08_loading_an_undirected_graph_with_bundled_vertices_from_a_dot.md" },
+  ] },
+  { "Building graphs with bundled edges and vertices" = [
+    "book/06_building_graphs_with_bundled_edges_and_vertices/index.md",
+    { "Creating the bundled edge class" = "book/06_building_graphs_with_bundled_edges_and_vertices/01_creating_the_bundled_edge_class.md" },
+    { "Create an empty directed graph with bundled edges and vertices" = "book/06_building_graphs_with_bundled_edges_and_vertices/02_create_an_empty_directed_graph_with_bundled_edges_and_vertic.md" },
+    { "Create an empty undirected graph with bundled edges and vertices" = "book/06_building_graphs_with_bundled_edges_and_vertices/03_create_an_empty_undirected_graph_with_bundled_edges_and_vert.md" },
+    { "Add a bundled edge" = "book/06_building_graphs_with_bundled_edges_and_vertices/04_add_a_bundled_edge.md" },
+    { "Getting the bundled edges my_edges" = "book/06_building_graphs_with_bundled_edges_and_vertices/05_getting_the_bundled_edges_my_edges.md" },
+    { "Creating a Markov-chain with bundled edges and vertices" = "book/06_building_graphs_with_bundled_edges_and_vertices/06_creating_a_markov_chain_with_bundled_edges_and_vertices.md" },
+    { "Creating K_3 with bundled edges and vertices" = "book/06_building_graphs_with_bundled_edges_and_vertices/07_creating_k_3_with_bundled_edges_and_vertices.md" },
+  ] },
+  { "Working on graphs with bundled edges and vertices" = [
+    "book/07_working_on_graphs_with_bundled_edges_and_vertices/index.md",
+    { "Has a my_bundled_edge" = "book/07_working_on_graphs_with_bundled_edges_and_vertices/01_has_a_my_bundled_edge.md" },
+    { "Find a my_bundled_edge" = "book/07_working_on_graphs_with_bundled_edges_and_vertices/02_find_a_my_bundled_edge.md" },
+    { "Get an edge its my_bundled_edge" = "book/07_working_on_graphs_with_bundled_edges_and_vertices/03_get_an_edge_its_my_bundled_edge.md" },
+    { "Set an edge its my_bundled_edge" = "book/07_working_on_graphs_with_bundled_edges_and_vertices/04_set_an_edge_its_my_bundled_edge.md" },
+    { "Storing a graph with bundled edges and vertices as a .dot" = "book/07_working_on_graphs_with_bundled_edges_and_vertices/05_storing_a_graph_with_bundled_edges_and_vertices_as_a_dot.md" },
+    { "Load a directed graph with bundled edges and vertices from a .dot file" = "book/07_working_on_graphs_with_bundled_edges_and_vertices/06_load_a_directed_graph_with_bundled_edges_and_vertices_from_a.md" },
+    { "Load an undirected graph with bundled edges and vertices from a .dot file" = "book/07_working_on_graphs_with_bundled_edges_and_vertices/07_load_an_undirected_graph_with_bundled_edges_and_vertices_fro.md" },
+  ] },
+  { "Building graphs with a graph name" = [
+    "book/08_building_graphs_with_a_graph_name/index.md",
+    { "Create an empty directed graph with a graph name property" = "book/08_building_graphs_with_a_graph_name/01_create_an_empty_directed_graph_with_a_graph_name_property.md" },
+    { "Create an empty undirected graph with a graph name property" = "book/08_building_graphs_with_a_graph_name/02_create_an_empty_undirected_graph_with_a_graph_name_property.md" },
+    { "Get a graph its name property" = "book/08_building_graphs_with_a_graph_name/03_get_a_graph_its_name_property.md" },
+    { "Set a graph its name property" = "book/08_building_graphs_with_a_graph_name/04_set_a_graph_its_name_property.md" },
+    { "Create a directed graph with a graph name property" = "book/08_building_graphs_with_a_graph_name/05_create_a_directed_graph_with_a_graph_name_property.md" },
+    { "Create an undirected graph with a graph name property" = "book/08_building_graphs_with_a_graph_name/06_create_an_undirected_graph_with_a_graph_name_property.md" },
+  ] },
+  { "Working on graphs with a graph name" = [
+    "book/09_working_on_graphs_with_a_graph_name/index.md",
+    { "Storing a graph with a graph name property as a .dot file" = "book/09_working_on_graphs_with_a_graph_name/01_storing_a_graph_with_a_graph_name_property_as_a_dot_file.md" },
+    { "Loading a directed graph with a graph name property from a .dot file" = "book/09_working_on_graphs_with_a_graph_name/02_loading_a_directed_graph_with_a_graph_name_property_from_a_d.md" },
+    { "Loading an undirected graph with a graph name property from a .dot file" = "book/09_working_on_graphs_with_a_graph_name/03_loading_an_undirected_graph_with_a_graph_name_property_from.md" },
+  ] },
+  { "Other graph functions" = [
+    "book/10_other_graph_functions/index.md",
+    { "Encode a std::string to a Graphviz-friendly format" = "book/10_other_graph_functions/01_encode_a_std_string_to_a_graphviz_friendly_format.md" },
+    { "Decode a std::string from a Graphviz-friendly format" = "book/10_other_graph_functions/02_decode_a_std_string_from_a_graphviz_friendly_format.md" },
+    { "Check if a std::string is Graphviz-friendly" = "book/10_other_graph_functions/03_check_if_a_std_string_is_graphviz_friendly.md" },
+  ] },
+  { "Misc functions" = [
+    "book/11_misc_functions/index.md",
+    { "Getting a data type as a std::string" = "book/11_misc_functions/01_getting_a_data_type_as_a_std_string.md" },
+    { "Convert a .dot to .svg" = "book/11_misc_functions/02_convert_a_dot_to_svg.md" },
+    { "Check if a file exists" = "book/11_misc_functions/03_check_if_a_file_exists.md" },
+  ] },
+  { "Errors" = [
+    "book/12_errors/index.md",
+    { "Formed reference to void" = "book/12_errors/01_formed_reference_to_void.md" },
+    { "No matching function for call to clear_out_edges" = "book/12_errors/02_no_matching_function_for_call_to_clear_out_edges.md" },
+    { "No matching function for call to clear_in_edges" = "book/12_errors/03_no_matching_function_for_call_to_clear_in_edges.md" },
+    { "Undefined reference to boost::detail::graph::read_graphviz_new" = "book/12_errors/04_undefined_reference_to_boost_detail_graph_read_graphviz_new.md" },
+    { "Property not found: node_id" = "book/12_errors/05_property_not_found_node_id.md" },
+    { "Stream zeroes" = "book/12_errors/06_stream_zeroes.md" },
+  ] },
+  { "Appendix" = [
+    "book/13_appendix/index.md",
+    { "List of all edge, graph and vertex properties" = "book/13_appendix/01_list_of_all_edge_graph_and_vertex_properties.md" },
+    { "Graphviz attributes" = "book/13_appendix/02_graphviz_attributes.md" },
+  ] },
+  # End of book navigation
 ]
 
 [project.theme]
@@ -136,3 +269,37 @@ features = [
     # https://zensical.org/docs/setup/navigation/#navigation-integration
     "toc.integrate",
 ]
+
+# Markdown extensions: setting any of these replaces Zensical's defaults,
+# so the default ones are listed here too.
+# See https://zensical.org/docs/setup/extensions/
+[project.markdown_extensions.abbr]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.def_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.pymdownx.betterem]
+[project.markdown_extensions.pymdownx.caret]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.keys]
+[project.markdown_extensions.pymdownx.mark]
+[project.markdown_extensions.pymdownx.smartsymbols]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
+[project.markdown_extensions.pymdownx.tilde]
+
+# Render mathematics, see https://zensical.org/docs/authoring/math/
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true

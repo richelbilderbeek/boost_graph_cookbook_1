@@ -10,6 +10,8 @@ on:
       - .github/workflows/create_zensical_website.yaml
       - 'docs/**'
       - zensical.toml
+      - 'boost_graph_cookbook_1/**'
+      - 'scripts/**'
 
 permissions:
   contents: read
@@ -29,6 +31,9 @@ jobs:
         with:
           python-version: 3.x
       - run: pip install zensical
+      - run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Convert the LaTeX book to Markdown pages
+        run: python3 scripts/convert_tex_to_markdown.py
       - run: zensical build --clean --strict
       - uses: actions/upload-pages-artifact@v4
         with:

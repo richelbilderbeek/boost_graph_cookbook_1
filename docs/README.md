@@ -15,6 +15,7 @@ Branch   |[![GitHub Actions logo](https://raw.githubusercontent.com/richelbilder
 
 Downloads:
 
+ * [Read the book online](book/01_introduction/index.md): press `n` to go to the next page
  * [PDF](https://github.com/richelbilderbeek/boost_graph_cookbook_1/blob/main/boost_graph_cookbook_1.pdf)
 
 ![Title graph](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/main/boost_graph_cookbook_1/title_graph.png)
