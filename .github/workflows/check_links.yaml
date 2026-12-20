@@ -1,4 +1,5 @@
 on:
+  workflow_dispatch:
   push:
   pull_request:
   schedule:
@@ -9,11 +10,18 @@ name: check-links
 jobs:
   check-links:
     runs-on: ubuntu-latest
-    env:
-      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v5
 
-      - uses: gaurav-nelson/github-action-markdown-link-check@v1
+      - name: Check the links in the Markdown files
+        uses: lycheeverse/lychee-action@v2
         with:
-          config-file: 'mlc_config.json'
+          args: >-
+            --no-progress
+            --max-retries 3
+            --accept 200,206,429
+            --exclude-path docs/book
+            './**/*.md'
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

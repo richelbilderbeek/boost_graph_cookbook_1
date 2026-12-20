@@ -1,4 +1,5 @@
 on:
+  workflow_dispatch:
   push:
   pull_request:
   schedule:
@@ -10,50 +11,32 @@ jobs:
   test_code:
 
     runs-on: ubuntu-latest
-    env:
-      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Set up Git repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v5
 
-      - name: Install Boost
-        run: sudo apt install -qq libboost-all-dev
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v2
-
-      - name: Setup ImageMagick
-        uses: mfinelli/setup-imagemagick@v1
+      - name: Install Boost and qmake
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-all-dev qmake6 qt6-base-dev
 
       - name: qmake tests without graphviz
-        run: qmake boost_graph_cookbook_1/boost_graph_cookbook_1_test_no_graphviz.pro
+        run: qmake6 boost_graph_cookbook_1/boost_graph_cookbook_1_test_no_graphviz.pro
 
       - name: make tests without graphviz
-        run: make --silent debug
+        run: make --silent --jobs=4 debug
 
       - name: run tests without graphviz
         run: ./boost_graph_cookbook_1_test_no_graphviz
 
-      - name: What do we have here?
-        run: ls
-
-      - name: Install codecov
-        run: sudo pip install codecov
-
-      - name: Move function notes
-        run: |
-          cp debug/*.gcda .
-          cp debug/*.gcno .
-          cp debug/*.o .
-
-      - name: Get code coverage notes
-        run : ./get_code_cov.sh >/dev/null
-
       - name: Get code coverage
-        run : codecov >/dev/null
+        run: gcov --preserve-paths --object-directory debug boost_graph_cookbook_1/*.cpp > /dev/null
 
       - name: Submit code coverage to codecov
-        run : bash <(curl -s https://codecov.io/bash) > /dev/null
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
 
 # Not yet
 #      - name: Setup Graphviz
