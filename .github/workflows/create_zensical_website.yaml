@@ -31,7 +31,12 @@ jobs:
         with:
           python-version: 3.x
       - run: pip install zensical
-      - run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Install pandoc, and LaTeX and poppler to convert the TikZ figures to images
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended poppler-utils
       - name: Convert the LaTeX book to Markdown pages
         run: python3 scripts/convert_tex_to_markdown.py
       - run: zensical build --clean --strict

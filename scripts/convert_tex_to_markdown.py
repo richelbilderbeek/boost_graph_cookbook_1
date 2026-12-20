@@ -6,7 +6,9 @@ its first section plus links to its sections), and one Markdown page per
 section. Writes the navigation, in book order, into zensical.toml, so that
 a reader can read the whole book by going to the next page.
 
-Requires pandoc.
+Requires pandoc. To show the TikZ figures, also requires pdflatex
+(with TikZ, tkz-graph and standalone) and pdftocairo (from poppler-utils):
+without these, a TikZ figure is replaced by a link to the PDF.
 
 Usage, from the repository root:
 
@@ -15,9 +17,11 @@ Usage, from the repository root:
 
 import os
 import re
+import hashlib
 import shutil
 import subprocess
 import sys
+import tempfile
 
 repository_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tex_folder = os.path.join(repository_root, "boost_graph_cookbook_1")
@@ -30,6 +34,17 @@ pdf_url = (
     "https://github.com/richelbilderbeek/boost_graph_cookbook_1"
     "/blob/main/boost_graph_cookbook_1.pdf"
 )
+# The LaTeX preamble needed to compile the TikZ figures of the book on their own
+tikz_preamble = r"""\documentclass[border=4pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage{tkz-graph}
+\usetikzlibrary{arrows,automata}
+\begin{document}
+"""
 nav_start_marker = "# Start of book navigation, created by scripts/convert_tex_to_markdown.py"
 nav_end_marker = "# End of book navigation"
 
@@ -210,6 +225,40 @@ def get_listing_caption(options):
     return latex_title_to_plain_text(caption_match.group(1).strip().strip("{}"))
 
 
+def can_create_tikz_images():
+    """Are the programs present to convert TikZ figures to images?"""
+    return shutil.which("pdflatex") is not None and shutil.which("pdftocairo") is not None
+
+
+def create_tikz_image(tikz_code):
+    """Compile a TikZ figure to an SVG image in the images folder.
+
+    Returns the image filename, or None if this failed.
+    """
+    code_hash = hashlib.sha1(tikz_code.encode("utf-8")).hexdigest()[:12]
+    image_filename = f"tikz_figure_{code_hash}.svg"
+    image_path = os.path.join(images_folder, image_filename)
+    if os.path.exists(image_path):
+        return image_filename
+    with tempfile.TemporaryDirectory() as temporary_folder:
+        tex_filename = os.path.join(temporary_folder, "figure.tex")
+        with open(tex_filename, "w", encoding="utf-8") as file:
+            file.write(tikz_preamble + tikz_code + "\n\\end{document}\n")
+        result = subprocess.run(
+            ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "figure.tex"],
+            cwd=temporary_folder, capture_output=True, text=True,
+        )
+        if result.returncode != 0:
+            print(f"Warning: cannot compile TikZ figure:\n{tikz_code}\n{result.stdout[-2000:]}",
+                  file=sys.stderr)
+            return None
+        subprocess.run(
+            ["pdftocairo", "-svg", os.path.join(temporary_folder, "figure.pdf"), image_path],
+            check=True,
+        )
+    return image_filename
+
+
 def relative_link(from_page, to_page):
     """Get a relative link from one Markdown page to another."""
     return os.path.relpath(to_page, os.path.dirname(from_page)).replace(os.sep, "/")
@@ -230,10 +279,16 @@ def convert_latex_to_markdown(latex, page, labels):
     for start_index, end_index, filename in reversed(get_lstinputlistings(latex)):
         latex = latex[:start_index] + replace_listing(start_index, end_index, filename) + latex[end_index:]
 
-    # Figures drawn in TikZ cannot be converted: refer to the PDF instead
+    # Figures drawn in TikZ are compiled to SVG images, as the PDF has them
+    def replace_tikz(match):
+        image_filename = create_tikz_image(match.group(0)) if can_create_tikz_images() else None
+        if image_filename is None:
+            return "\\emph{This figure is only shown in the \\href{" + pdf_url + "}{PDF}.}"
+        return "\\includegraphics{BOOKIMAGE:" + image_filename + "}"
+
     latex = re.sub(
         r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}",
-        lambda _: "\\emph{This figure is only shown in the \\href{" + pdf_url + "}{PDF}.}",
+        replace_tikz,
         latex,
         flags=re.DOTALL,
     )
@@ -241,7 +296,11 @@ def convert_latex_to_markdown(latex, page, labels):
     # Copy images and point to the copies
     def replace_image(match):
         image_filename = match.group(2)
-        shutil.copy(os.path.join(tex_folder, image_filename), images_folder)
+        if image_filename.startswith("BOOKIMAGE:"):
+            # Already in the images folder, e.g. a compiled TikZ figure
+            image_filename = image_filename[len("BOOKIMAGE:"):]
+        else:
+            shutil.copy(os.path.join(tex_folder, image_filename), images_folder)
         image_path = relative_link(page, "images/" + os.path.basename(image_filename))
         return "\\includegraphics{" + image_path + "}"
 
@@ -334,6 +393,9 @@ def write_navigation(chapters):
 def main():
     if shutil.which("pandoc") is None:
         sys.exit("Error: pandoc is needed, see https://pandoc.org/installing.html")
+    if not can_create_tikz_images():
+        print("Warning: pdflatex or pdftocairo not found: TikZ figures will link to the PDF",
+              file=sys.stderr)
     shutil.rmtree(book_folder, ignore_errors=True)
     os.makedirs(images_folder)
 

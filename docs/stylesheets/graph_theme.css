@@ -84,3 +84,8 @@ body {
   border-bottom: 2px solid var(--graph_ink);
   border-radius: 0;
 }
+
+/* TikZ figures are black on transparent: make them visible in dark mode */
+[data-md-color-scheme="slate"] img[src*="tikz_figure_"] {
+  filter: invert(1) hue-rotate(180deg);
+}
