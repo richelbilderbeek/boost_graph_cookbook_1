@@ -30,7 +30,7 @@ jobs:
         run: ./boost_graph_cookbook_1_test_no_graphviz
 
       - name: Get code coverage
-        run: gcov --preserve-paths --object-directory debug boost_graph_cookbook_1/*.cpp > /dev/null
+        run: gcov --preserve-paths --object-directory debug debug/*.gcda > /dev/null
 
       - name: Submit code coverage to codecov
         uses: codecov/codecov-action@v5
