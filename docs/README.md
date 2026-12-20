@@ -1,8 +1,8 @@
 # Boost.Graph Cookbook 1: Basics
 
-Branch   |[![GitHub Actions logo](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/master/pics/GitHubActions.png)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions)                                                                                                                       |[![GitHub Actions logo](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/master/pics/GitHubActions.png)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions)                                                                                                               | [![Codecov logo](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/master/Codecov.png)](https://www.codecov.io)
+Branch   |[![GitHub Actions logo](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/main/pics/GitHubActions.png)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions)                                                                                                                       |[![GitHub Actions logo](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/main/pics/GitHubActions.png)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions)                                                                                                               | [![Codecov logo](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/main/Codecov.png)](https://www.codecov.io)
 ---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-`master` |[![Build PDF document](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml/badge.svg?branch=master)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml)  | [![test_code](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml/badge.svg?branch=master)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml)  | [![codecov.io](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/coverage.svg?branch=master)](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/branch/master)
+`main` |[![Build PDF document](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml)  | [![test_code](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml)  | [![codecov.io](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/coverage.svg?branch=main)](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/branch/main)
 `develop`|[![Build PDF document](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml/badge.svg?branch=develop)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml) | [![test_code](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml/badge.svg?branch=develop)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml) | [![codecov.io](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/coverage.svg?branch=develop)](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/branch/develop)
 
 [![gplv3](http://www.gnu.org/graphics/gplv3-88x31.png)](http://www.gnu.org/licenses/gpl.html)
@@ -15,9 +15,9 @@ Branch   |[![GitHub Actions logo](https://raw.githubusercontent.com/richelbilder
 
 Downloads:
 
- * [PDF](https://github.com/richelbilderbeek/boost_graph_cookbook_1/blob/master/boost_graph_cookbook_1.pdf)
+ * [PDF](https://github.com/richelbilderbeek/boost_graph_cookbook_1/blob/main/boost_graph_cookbook_1.pdf)
 
-![Title graph](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/master/boost_graph_cookbook_1/title_graph.png)
+![Title graph](https://raw.githubusercontent.com/richelbilderbeek/boost_graph_cookbook_1/main/boost_graph_cookbook_1/title_graph.png)
 
 This tutorial offers examples to use Boost.Graph that are:
 
@@ -29,7 +29,7 @@ Boost.Graph is a C++ library that is part of [Boost](http://www.boost.org).
 
 ## I want to contribute!
 
-See [CONTRIBUTING.md](https://github.com/richelbilderbeek/boost_graph_cookbook_1/blob/master/CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/richelbilderbeek/boost_graph_cookbook_1/blob/main/CONTRIBUTING.md).
 
 ## Other resources
 

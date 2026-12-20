@@ -13,7 +13,7 @@ Also typo's and writing suggestions are welcome.
 
 ## Branching policy
 
- * The `master` branch should always build successfully
+ * The `main` branch should always build successfully
  * Developers work on the `develop` branch
 
 ## Submitting code

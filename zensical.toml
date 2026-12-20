@@ -2,7 +2,7 @@
 site_name = "Boost.Graph Cookbook 1: Basics"
 site_url = "https://richelbilderbeek.github.io/boost_graph_cookbook_1/"
 repo_url = "https://github.com/richelbilderbeek/boost_graph_cookbook_1"
-edit_uri = "blob/master/docs/"
+edit_uri = "blob/main/docs/"
 
 # Count visitors per page with GoatCounter, see docs/javascripts/goatcounter.js
 extra_javascript = [
