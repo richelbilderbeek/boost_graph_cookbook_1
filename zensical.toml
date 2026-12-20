@@ -9,6 +9,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# Mathematics / graph theory theme, see docs/stylesheets/graph_theme.css
+extra_css = [
+  "stylesheets/graph_theme.css",
+]
+
 nav = [
   { "Start" = "README.md" },
 ]
@@ -16,13 +21,18 @@ nav = [
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "orange"
+palette.primary = "indigo"
+palette.accent = "deep orange"
 
 favicon = "r_written.svg"
 logo = "r_written.svg"
 
 # https://zensical.org/docs/setup/language/
 language = "en"
+
+# Textbook-like serif body text, monospace for code
+font.text = "Source Serif 4"
+font.code = "JetBrains Mono"
 
 # Zensical provides a number of feature toggles that change the behavior
 # of the documentation site.

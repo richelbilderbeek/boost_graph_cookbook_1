@@ -1,0 +1,86 @@
+/* Mathematics / graph theory theme for the Boost.Graph Cookbook website.
+   Kept subtle: graph-paper background, a faint vertex-and-edge pattern
+   in the header and textbook-style serif headings. */
+
+:root {
+  --graph_ink: #1f2a5a;
+  --graph_edge: rgba(31, 42, 90, 0.18);
+  --graph_paper_line: rgba(63, 81, 181, 0.07);
+  --graph_paper_line_bold: rgba(63, 81, 181, 0.12);
+}
+
+[data-md-color-scheme="slate"] {
+  --graph_ink: #c5cae9;
+  --graph_edge: rgba(197, 202, 233, 0.25);
+  --graph_paper_line: rgba(197, 202, 233, 0.05);
+  --graph_paper_line_bold: rgba(197, 202, 233, 0.09);
+}
+
+/* Graph paper: a fine 8px grid with a bolder line every 40px */
+body {
+  background-color: var(--md-default-bg-color);
+  background-image:
+    linear-gradient(var(--graph_paper_line_bold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--graph_paper_line_bold) 1px, transparent 1px),
+    linear-gradient(var(--graph_paper_line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--graph_paper_line) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+
+/* Header: a faint graph of vertices and edges */
+.md-header {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48' viewBox='0 0 160 48'%3E%3Cg stroke='white' stroke-opacity='0.18' stroke-width='1' fill='none'%3E%3Cline x1='12' y1='10' x2='52' y2='36'/%3E%3Cline x1='52' y1='36' x2='94' y2='14'/%3E%3Cline x1='94' y1='14' x2='138' y2='34'/%3E%3Cline x1='12' y1='10' x2='94' y2='14'/%3E%3Cline x1='138' y1='34' x2='172' y2='10'/%3E%3Cline x1='-12' y1='34' x2='12' y2='10'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='0.28'%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3Ccircle cx='52' cy='36' r='3'/%3E%3Ccircle cx='94' cy='14' r='3'/%3E%3Ccircle cx='138' cy='34' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Textbook-style headings */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: "STIX Two Text", "Latin Modern Roman", "Cambria", Georgia, serif;
+  color: var(--graph_ink);
+  letter-spacing: 0;
+}
+
+/* h1: an edge between two vertices underneath the title */
+.md-typeset h1 {
+  font-weight: 600;
+  padding-bottom: 0.4em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cline x1='5' y1='5' x2='115' y2='5' stroke='%233f51b5' stroke-width='1.5'/%3E%3Ccircle cx='5' cy='5' r='4' fill='%233f51b5'/%3E%3Ccircle cx='115' cy='5' r='4' fill='white' stroke='%233f51b5' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+}
+
+/* h2: a small vertex in front of the heading */
+.md-typeset h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.45em;
+  border: 2px solid var(--md-primary-fg-color);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+/* Content sits on a sheet on top of the graph paper */
+.md-main__inner .md-content__inner {
+  background-color: var(--md-default-bg-color);
+  padding: 0.2rem 1.2rem 1.2rem;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--graph_edge);
+}
+
+/* Code blocks: a thin edge-coloured border */
+.md-typeset pre > code {
+  border-left: 3px solid var(--md-primary-fg-color);
+}
+
+/* Tables: like a mathematics textbook (rules only above and below) */
+.md-typeset table:not([class]) {
+  border: none;
+  border-top: 2px solid var(--graph_ink);
+  border-bottom: 2px solid var(--graph_ink);
+  border-radius: 0;
+}
