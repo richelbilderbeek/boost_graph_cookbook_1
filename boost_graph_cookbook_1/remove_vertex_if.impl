@@ -1,18 +1,21 @@
+#include <algorithm>
 #include <boost/graph/adjacency_list.hpp>
-#include <sstream>
-#include <stdexcept>
+#include <type_traits>
 
+/// Remove all vertices for which the predicate is true.
+/// Removing a vertex invalidates the vertex iterators,
+/// so the vertices are searched again after each removal
 template <typename graph, typename predicate>
 void remove_vertex_if(const predicate p, graph& g)
 {
   static_assert(!std::is_const<graph>::value, "graph cannot be const");
-  const auto vip = boost::vertices(g);
-
-  // Dangerous algorithm
-  for (auto vi = vip.first; vi != vip.second; ++vi) {
-    if (p(*vi, g)) {
-      boost::clear_vertex(*vi, g);
-      boost::remove_vertex(*vi, g);
-    }
+  while (true) {
+    const auto vip = boost::vertices(g);
+    const auto vi = std::find_if(vip.first, vip.second,
+      [&g, &p](const auto vd) { return p(vd, g); });
+    if (vi == vip.second) return;
+    const auto vd = *vi;
+    boost::clear_vertex(vd, g);
+    boost::remove_vertex(vd, g);
   }
 }

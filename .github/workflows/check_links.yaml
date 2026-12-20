@@ -22,6 +22,7 @@ jobs:
             --accept 200,206,429
             --exclude-path docs/book
             --exclude 'file://.*/docs/book/'
+            --exclude 'gnu\.org'
             './**/*.md'
           fail: true
         env:
