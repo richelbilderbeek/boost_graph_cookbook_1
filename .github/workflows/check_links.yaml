@@ -21,6 +21,7 @@ jobs:
             --max-retries 3
             --accept 200,206,429
             --exclude-path docs/book
+            --exclude 'file://.*/docs/book/'
             './**/*.md'
           fail: true
         env:

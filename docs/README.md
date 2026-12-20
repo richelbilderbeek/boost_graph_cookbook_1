@@ -5,7 +5,7 @@ Branch   |[![GitHub Actions logo](https://raw.githubusercontent.com/richelbilder
 `main` |[![Build PDF document](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml)  | [![test_code](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml)  | [![codecov.io](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/coverage.svg?branch=main)](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/branch/main)
 `develop`|[![Build PDF document](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml/badge.svg?branch=develop)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/build_pdf.yaml) | [![test_code](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml/badge.svg?branch=develop)](https://github.com/richelbilderbeek/boost_graph_cookbook_1/actions/workflows/test_code.yaml) | [![codecov.io](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/coverage.svg?branch=develop)](https://codecov.io/github/richelbilderbeek/boost_graph_cookbook_1/branch/develop)
 
-[![gplv3](http://www.gnu.org/graphics/gplv3-88x31.png)](http://www.gnu.org/licenses/gpl.html)
+[![gplv3](http://www.gnu.org/graphics/gplv3-88x31.png)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![cc-by-sa](http://i.creativecommons.org/l/by-sa/4.0/88x31.png)](http://creativecommons.org/licenses/by-sa/4.0/)
 
 'Boost.Graph Cookbook 1: Basics' is a C++ tutorial about Boost.Graph that is part of a series:
@@ -35,7 +35,7 @@ See [CONTRIBUTING.md](https://github.com/richelbilderbeek/boost_graph_cookbook_1
 ## Other resources
 
   * Siek, Jeremy G., Lie-Quan Lee, and Andrew Lumsdaine. Boost Graph Library: User Guide and Reference Manual, The. Pearson Education, 2001
-  * The Boost.Graph website, [http://www.boost.org/doc/libs/release/libs/graph/doc](http://www.boost.org/doc/libs/release/libs/graph/doc)
+  * The Boost.Graph website, [https://www.boost.org/library/latest/graph/](https://www.boost.org/library/latest/graph/)
 
 
 
