@@ -100,6 +100,12 @@ if it is a valid edge descriptor.
 The boolean will be true if there exists an edge between the two vertices
 and false if not.
 
+In a directed graph, the order of the two vertex descriptors matters:
+the function checks if there is an edge from the first to the second vertex.
+If there is only an edge from the first to the second vertex,
+the function returns true for that order and false for the reverse order.
+In an undirected graph, the order does not matter.
+
 The demo shows that there is an edge between the two vertices of a 
 $K_{2}$ graph, but there are no self-loops (edges that original and end at the
  same vertex).

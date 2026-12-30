@@ -3,6 +3,7 @@
 
 #include <boost/test/unit_test.hpp>
 
+#include "create_empty_directed_graph.h"
 #include "create_k2_graph.h"
 #include "create_markov_chain.h"
 #include "create_named_vertices_k2_graph.h"
@@ -33,6 +34,17 @@ BOOST_AUTO_TEST_CASE(has_edge_between_vertices_markov_chain)
   BOOST_CHECK(has_edge_between_vertices(vd_1, vd_2, g));
   BOOST_CHECK(has_edge_between_vertices(vd_2, vd_1, g));
   BOOST_CHECK(has_edge_between_vertices(vd_2, vd_2, g));
+}
+
+BOOST_AUTO_TEST_CASE(has_edge_between_vertices_directed_graph_order_matters)
+{
+  // directed graph, with only an edge from vd_1 to vd_2
+  auto g = create_empty_directed_graph();
+  const auto vd_1 = boost::add_vertex(g);
+  const auto vd_2 = boost::add_vertex(g);
+  boost::add_edge(vd_1, vd_2, g);
+  BOOST_CHECK(has_edge_between_vertices(vd_1, vd_2, g));
+  BOOST_CHECK(!has_edge_between_vertices(vd_2, vd_1, g));
 }
 
 BOOST_AUTO_TEST_CASE(has_edge_between_vertices_named_k2_graph)
