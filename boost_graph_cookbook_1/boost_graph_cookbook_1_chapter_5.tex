@@ -75,6 +75,17 @@ a specific \verb;my_bundled_vertex; value.
 ]{find_first_bundled_vertex_with_my_vertex.impl}
 \index{Find first bundled vertex with my\_vertex}
 
+This function goes through the vertices one by one,
+until it finds the desired one.
+The complexity of this algorithm is $O(\left|V\right|)$:
+in the worst case, all vertices are visited.
+This is fine for small graphs.
+When looking up vertices often in a big graph, it is faster to store
+the vertex descriptors in a \verb;std::unordered_map; \index{std::unordered\_map},
+with the \verb;my_bundled_vertex; (or its name) as the key:
+on average, such a lookup takes the same time for any size of graph.
+Do keep the map up to date when adding or removing vertices.
+
 With the vertex descriptor obtained, one can read and modify the vertex
 and the edges surrounding it.
 Listing 
